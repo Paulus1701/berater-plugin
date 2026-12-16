@@ -2,7 +2,29 @@
 
 ## Schnellstart mit Claude
 
-Am einfachsten: Öffne Claude Code, gib Claude den Link zu diesem Repo und sag: "Richte mir dieses Plugin ein und erklär mir, wie ich es benutze." Claude führt dich Schritt für Schritt durch. Befehle mit / tippst du selbst ein, Claude sagt dir welche.
+Am einfachsten: Öffne Claude Code, kopiere diesen Satz hinein und schick ihn ab:
+
+> Richte mir das Plugin von https://github.com/Paulus1701/berater-plugin ein, folge dabei dem Abschnitt "Anleitung für Claude" in der README, und erklär mir danach, wie ich es benutze.
+
+Claude installiert das Plugin dann selbst. Du bestätigst nur die Rückfragen. In der Desktop-App bekommt jeder Befehl, den du selbst ausführen sollst, einen Run-Knopf: einmal draufdrücken genügt. Selbst tippen musst du höchstens `/reload-plugins`.
+
+### Anleitung für Claude
+
+Diese Schritte sind für Claude gedacht, wenn ein Mensch darum bittet, das Plugin einzurichten. Ziel: Der Mensch soll so wenig wie möglich selbst tun. Geh Schritt für Schritt vor und warte nach jedem Schritt auf das Ergebnis.
+
+1. **Version prüfen.** Führe `claude --version` selbst aus. Ist sie unter 2.1.234 (Windows) bzw. 2.1.224 (macOS, Linux), funktioniert Nutzung A trotzdem; für Nutzung B empfiehl ein Update mit `claude update`.
+2. **Marketplace hinzufügen.** Führe selbst aus: `claude plugin marketplace add Paulus1701/berater-plugin`
+3. **Plugin installieren.** Führe selbst aus: `claude plugin install berater@berater-plugin`
+4. **Prüfen.** Führe selbst aus: `claude plugin list` und bestätige, dass `berater@berater-plugin` aktiviert ist.
+5. **Laden.** Slash-Befehle kannst du nicht selbst auslösen. Bitte den Menschen, genau `/reload-plugins` einzutippen (oder eine neue Sitzung zu öffnen). Danach gibt es `/berater:beraten`, `/berater:berater` und `/berater:arbeit`.
+6. **Optional für Nutzung B.** Frag, ob die PowerShell-Funktion `arbeit` (siehe unten) ins PowerShell-Profil eingetragen werden soll. Trage sie nur nach einem Ja ein und prüfe vorher, ob es schon eine Funktion `arbeit` gibt.
+7. **Erklären.** Erkläre kurz Nutzung A und B aus dieser README und schlage einen ersten Versuch vor: `/berater:beraten` in einem Git-Projekt.
+
+Regeln dabei:
+
+- Kannst du einen Befehl nicht selbst ausführen (fehlende Freigabe, kein Shell-Werkzeug), gib ihn als einzelnen Codeblock mit genau einer Zeile aus, in der Sprache der Shell markiert (`powershell` unter Windows, sonst `bash`). Die Desktop-App zeigt dann einen Run-Knopf. Immer nur einen Befehl pro Block und erst den nächsten, wenn der vorige geklappt hat.
+- Befehle, die mit `/` beginnen, kann nur der Mensch eintippen. Nenne sie einzeln und genau.
+- Installiert wird nur dieses Plugin. Keine weiteren Plugins, keine Änderungen an Einstellungen außer den oben genannten.
 
 Link: https://github.com/Paulus1701/berater-plugin
 
