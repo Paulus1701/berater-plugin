@@ -2,9 +2,17 @@
 
 ## Schnellstart mit Claude
 
-Am einfachsten: Öffne Claude Code, kopiere diesen Satz hinein und schick ihn ab:
+Am einfachsten: Öffne Claude Code, kopiere diesen Text hinein und schick ihn ab:
 
-> Richte mir das Plugin von https://github.com/Paulus1701/berater-plugin ein, folge dabei dem Abschnitt "Anleitung für Claude" in der README, und erklär mir danach, wie ich es benutze.
+```text
+Richte mir das Claude-Code-Plugin "berater" ein (https://github.com/Paulus1701/berater-plugin). Ich will so wenig wie möglich selbst machen. Geh Schritt für Schritt vor:
+1. Führ selbst aus: claude plugin marketplace add Paulus1701/berater-plugin
+2. Führ selbst aus: claude plugin install berater@berater-plugin
+3. Führ selbst aus: claude plugin list (prüfen, dass berater aktiviert ist)
+Kannst du einen Befehl nicht selbst ausführen, gib ihn mir als einzeiligen powershell-Codeblock (unter macOS/Linux bash), damit ich nur auf Run drücken muss, und erst danach den nächsten.
+4. Sag mir, dass ich /reload-plugins eintippen soll.
+5. Erklär mir kurz die Befehle /berater:beraten, /berater:berater und /berater:arbeit. Mehr steht im Abschnitt "Anleitung für Claude" der README.
+```
 
 Claude installiert das Plugin dann selbst. Du bestätigst nur die Rückfragen. In der Desktop-App bekommt jeder Befehl, den du selbst ausführen sollst, einen Run-Knopf: einmal draufdrücken genügt. Selbst tippen musst du höchstens `/reload-plugins`.
 
