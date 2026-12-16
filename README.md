@@ -1,0 +1,109 @@
+# berater
+
+## Schnellstart mit Claude
+
+Am einfachsten: Öffne Claude Code, gib Claude den Link zu diesem Repo und sag: "Richte mir dieses Plugin ein und erklär mir, wie ich es benutze." Claude führt dich Schritt für Schritt durch. Befehle mit / tippst du selbst ein, Claude sagt dir welche.
+
+Link: https://github.com/Paulus1701/berater-plugin
+
+## Was das Plugin macht
+
+Der Berater prüft die Arbeit einer Claude-Code-Sitzung von außen. Er sucht Fehler, statt zuzustimmen, prüft Behauptungen im Code nach und kennzeichnet seine Aussagen mit [Sicher], [Wahrscheinlich] oder [Vermutung]. Jede Antwort beginnt mit "Freigaben nötig: …", ist in gut, blockiert und nur Hinweis gegliedert und endet mit einem konkreten nächsten Auftrag. Er verändert selbst nichts, und Freigaben für push, PR, merge oder Nachrichten gibt nur der Mensch.
+
+## Voraussetzung
+
+Claude Code ist installiert (im Terminal oder in der Desktop-App).
+
+## Installation
+
+In Claude Code eintippen:
+
+```
+/plugin marketplace add Paulus1701/berater-plugin
+/plugin install berater@berater-plugin
+```
+
+Danach `/reload-plugins` eintippen oder Claude Code neu starten.
+
+Alternativ im Terminal (PowerShell, außerhalb von Claude Code):
+
+```powershell
+claude plugin marketplace add Paulus1701/berater-plugin
+claude plugin install berater@berater-plugin
+```
+
+## Die Befehle
+
+Plugin-Befehle tragen den Namen des Plugins als Vorsatz:
+
+| Befehl | Wofür |
+|---|---|
+| `/berater:beraten` | Nutzung A: ein nur lesender Subagent prüft den aktuellen Stand |
+| `/berater:berater` | Nutzung B: macht diese Sitzung zum Berater |
+| `/berater:arbeit` | Nutzung B: macht diese Sitzung zur Arbeitssitzung |
+
+Im Befehlsmenü reicht es meist, `/beraten` zu tippen und den Vorschlag `/berater:beraten` auszuwählen.
+
+## Nutzung A: eine Sitzung
+
+In deiner Arbeitssitzung, mitten in der Arbeit:
+
+```
+/berater:beraten
+```
+
+oder mit einem Auftrag:
+
+```
+/berater:beraten prüf die Tests
+```
+
+Der Befehl sammelt den Stand mit lesenden git-Befehlen (`git status`, `git log -5 --oneline`, `git diff HEAD` und `git diff main...HEAD`, falls es einen Branch main gibt) und übergibt ihn dem Subagent `berater`. Der Subagent hat nur die Werkzeuge Read, Grep und Glob. Er kann also technisch keine Datei ändern und keinen Befehl ausführen.
+
+Der Ordner muss ein Git-Repo sein.
+
+## Nutzung B: zwei Fenster
+
+Eine Sitzung ist der Berater, eine andere arbeitet. Beide laufen im selben Projektordner.
+
+1. Desktop-App öffnen, in den Bereich **Code** wechseln, den Projektordner wählen. Dort eintippen:
+   ```
+   /berater:berater
+   ```
+   Benenne diese Sitzung "Berater" (in der Seitenleiste umbenennen oder `/rename Berater` eintippen). Daran erkennt die Arbeitssitzung sie.
+2. In der Desktop-App den Terminal-Bereich öffnen, in den Projektordner wechseln und dort starten:
+   ```powershell
+   claude "/berater:arbeit"
+   ```
+3. Nach jedem Schritt schickt die Arbeitssitzung ihren Stand an die Sitzung "Berater". Claude Code kann Nachrichten zwischen Sitzungen auf demselben Rechner schicken (ab Version 2.1.234 unter Windows, `claude --version` zeigt sie). Klappt das nicht, gibt die Arbeitssitzung einen Block "STAND FÜR DEN BERATER" aus, den du ins Berater-Fenster kopierst.
+
+PowerShell-Funktion zum Kopieren in dein Profil (`notepad $PROFILE`):
+
+```powershell
+function arbeit {
+    param([Parameter(Mandatory)][string]$Ordner)
+    Set-Location -LiteralPath $Ordner
+    claude "/berater:arbeit"
+}
+```
+
+Aufruf: `arbeit C:\Pfad\zum\Projekt`
+
+Hinweise:
+
+- Die Aufteilung der Fenster richtest du einmal von Hand ein. Das kann ein Plugin nicht.
+- Windows: Ist der Desktop auf OneDrive umgeleitet, prüfe im Ordner-Dialog der App genau, dass der richtige Ordner gewählt ist. Bei einem Git-Repo zeigt die App den Branch an, daran erkennst du den richtigen Ordner.
+- Der Berater ändert keine Dateien und wechselt nie den Branch (kein checkout), weil beide Sitzungen denselben Ordner nutzen. Tests führt er nur nach Rückfrage aus.
+- Je nach Berechtigungsmodus fragt Claude Code, ob eine Nachricht von einer anderen Sitzung angenommen werden soll.
+
+## Updates
+
+```
+/plugin marketplace update berater-plugin
+```
+
+Danach `/reload-plugins` oder Claude Code neu starten.
+
+## Lizenz
+
+MIT

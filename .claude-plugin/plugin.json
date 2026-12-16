@@ -1,0 +1,13 @@
+{
+  "name": "berater",
+  "version": "0.1.0",
+  "description": "Ein Berater, der die Arbeit einer Claude-Code-Sitzung von außen prüft: sucht Fehler statt zuzustimmen und ändert selbst nichts.",
+  "author": {
+    "name": "Paulus1701",
+    "url": "https://github.com/Paulus1701"
+  },
+  "homepage": "https://github.com/Paulus1701/berater-plugin",
+  "repository": "https://github.com/Paulus1701/berater-plugin",
+  "license": "MIT",
+  "keywords": ["review", "berater", "code-review", "deutsch"]
+}
