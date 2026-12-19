@@ -100,24 +100,25 @@ Eine Sitzung ist der Berater, eine andere arbeitet. Beide laufen im selben Proje
    ```
    /berater:berater
    ```
-   Die Arbeitssitzung erkennt den Berater am Namen "Berater". Claude Code benennt Sitzungen automatisch nach dem ersten Auftrag, deshalb benennt sich der Berater beim Start selbst um, wo die App das erlaubt (Desktop-App). Im Terminal bittet er dich, `/rename Berater` einzutippen.
-2. In der Desktop-App den Terminal-Bereich öffnen, in den Projektordner wechseln und dort starten:
+   Der Berater wählt einen Kopplungscode (z. B. `K7Q2`), benennt sich in "Berater K7Q2" um (in der Desktop-App von selbst, im Terminal bittet er dich um `/rename Berater K7Q2`) und zeigt dir eine kurze Anleitung mit einer fertigen Zeile.
+2. Die Anleitung befolgen: rechts oben im Seitenbereich auf **+**, dann **Terminal**, dann die Zeile einfügen, zum Beispiel:
    ```powershell
-   claude "/berater:arbeit"
+   Set-Location -LiteralPath 'C:\Pfad\zum\Projekt'; claude "/berater:arbeit code=K7Q2"
    ```
-3. Nach jedem Schritt schickt die Arbeitssitzung ihren Stand an die Sitzung "Berater". Claude Code kann Nachrichten zwischen Sitzungen auf demselben Rechner schicken (ab Version 2.1.234 unter Windows, `claude --version` zeigt sie). Klappt das nicht, gibt die Arbeitssitzung einen Block "STAND FÜR DEN BERATER" aus, den du ins Berater-Fenster kopierst.
+   Berater links, Arbeitssitzung rechts im Terminal, beide nebeneinander. Die Arbeitssitzung bittet dich einmal um `/rename Arbeit K7Q2`. Dann steht der Code in ihrem Namen, und sie verliert ihn auch nach einer Zusammenfassung nicht. Bis dahin und danach sendet sie nie an eine Sitzung, die nur "Berater" heißt.
+3. Nach jedem Schritt schickt die Arbeitssitzung ihren Stand an genau die Sitzung "Berater K7Q2". Andere Sitzungen, die auch "Berater" heißen (alte Sitzungen, andere Projekte), werden nie getroffen. Ist "Berater K7Q2" nicht erreichbar, sendet die Arbeitssitzung nirgendwo anders hin und sagt es dir. Ohne `code=` sucht sie wie früher nach dem Namen "Berater" und fragt bei mehreren Treffern nach. Claude Code kann Nachrichten zwischen Sitzungen auf demselben Rechner schicken (ab Version 2.1.234 unter Windows, `claude --version` zeigt sie). Klappt das nicht, gibt die Arbeitssitzung einen Block "STAND FÜR DEN BERATER" aus, den du ins Berater-Fenster kopierst.
 
 PowerShell-Funktion zum Kopieren in dein Profil (`notepad $PROFILE`):
 
 ```powershell
 function arbeit {
-    param([Parameter(Mandatory)][string]$Ordner)
+    param([Parameter(Mandatory)][string]$Ordner, [string]$Code)
     Set-Location -LiteralPath $Ordner
-    claude "/berater:arbeit"
+    if ($Code) { claude "/berater:arbeit code=$Code" } else { claude "/berater:arbeit" }
 }
 ```
 
-Aufruf: `arbeit C:\Pfad\zum\Projekt`
+Aufruf: `arbeit C:\Pfad\zum\Projekt K7Q2` (mit dem Code, den der Berater anzeigt). Ohne Code startet die Arbeitssitzung ungekoppelt und sucht den Berater nur über den Namen "Berater".
 
 Hinweise:
 
