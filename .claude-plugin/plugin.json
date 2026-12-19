@@ -1,6 +1,6 @@
 {
   "name": "berater",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Ein Berater, der die Arbeit einer Claude-Code-Sitzung von außen prüft: sucht Fehler statt zuzustimmen und ändert selbst nichts.",
   "author": {
     "name": "Paulus1701",

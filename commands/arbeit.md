@@ -24,9 +24,10 @@ Ein Schritt ist abgeschlossen, wenn du eine zusammenhängende Änderung fertig h
    - Was offen ist und was als Nächstes kommt.
    - Ob etwas mit Außenwirkung ansteht.
 2. Schick den Stand an die Berater-Sitzung, wenn Nachrichten zwischen Sitzungen gehen:
-   - Suche mit ListAgents nach einer Sitzung, deren Name "berater" enthält (Groß- und Kleinschreibung egal) und die im selben Ordner arbeitet.
+   - Suche mit ListAgents nach einer Sitzung, die genau "Berater" heißt (Groß- und Kleinschreibung egal). Gibt es keine, nimm Sitzungen, deren Name "berater" enthält, aber nicht solche, die erkennbar Arbeitssitzungen sind (Claude benennt sie oft nach diesem Befehl, z. B. "Arbeitssitzung für Berater:arbeit").
    - Gibt es genau eine, schick den Stand mit SendMessage dorthin und arbeite erst weiter, wenn ihre Antwort da ist oder der Mensch dich weiterschickt.
-   - Gibt es keine oder mehrere, oder steht ListAgents oder SendMessage nicht zur Verfügung, frag beim ersten Mal den Menschen, welche Sitzung gemeint ist, und gib den Stand zusätzlich als Block zum Kopieren aus.
+   - Gibt es keine oder mehrere, oder steht ListAgents oder SendMessage nicht zur Verfügung, frag beim ersten Mal den Menschen, welche Sitzung gemeint ist, und gib den Stand zusätzlich als Block zum Kopieren aus. Gibt es keine, schlag ihm vor, die Berater-Sitzung in "Berater" umzubenennen (`/rename Berater` oder Seitenleiste) oder `/berater:berater` dort neu aufzurufen; Claude Code benennt Sitzungen automatisch nach dem ersten Auftrag.
+   - Nenn dem Menschen einmal, an welche Sitzung du sendest.
 3. Block zum Kopieren (immer, wenn nicht gesendet werden konnte):
 
 ```

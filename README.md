@@ -100,7 +100,7 @@ Eine Sitzung ist der Berater, eine andere arbeitet. Beide laufen im selben Proje
    ```
    /berater:berater
    ```
-   Benenne diese Sitzung "Berater" (in der Seitenleiste umbenennen oder `/rename Berater` eintippen). Daran erkennt die Arbeitssitzung sie.
+   Die Arbeitssitzung erkennt den Berater am Namen "Berater". Claude Code benennt Sitzungen automatisch nach dem ersten Auftrag, deshalb benennt sich der Berater beim Start selbst um, wo die App das erlaubt (Desktop-App). Im Terminal bittet er dich, `/rename Berater` einzutippen.
 2. In der Desktop-App den Terminal-Bereich öffnen, in den Projektordner wechseln und dort starten:
    ```powershell
    claude "/berater:arbeit"
